@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Leaf Exotic Snack Shop | Snacks & Drink Vending</title>
+  <meta name="description" content="Red Leaf Exotic Snack Shop in Azusa, CA offers exotic snacks and drink vending options with fast access to trending treats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.68);
+      --muted2: rgba(255, 255, 255, 0.55);
+      --accent: #e11d48; /* Red Leaf */
+      --accent-soft: rgba(225, 29, 72, 0.18);
+      --highlight: #f97316; /* warm orange */
+      --shadow: 0 12px 40px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --radius2: 22px;
+      --max: 1150px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1000px 700px at 10% 10%, rgba(225,29,72,0.18), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(249,115,22,0.14), transparent 55%),
+                  radial-gradient(900px 600px at 40% 100%, rgba(255,255,255,0.06), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 16, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--highlight));
+      box-shadow: 0 12px 35px rgba(225, 29, 72, 0.22);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      transition: 0.25s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .btn-primary {
+      border: 1px solid rgba(225,29,72,0.55);
+      background: linear-gradient(135deg, rgba(225,29,72,0.95), rgba(249,115,22,0.85));
+      box-shadow: 0 18px 45px rgba(225,29,72,0.18);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 45px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(225,29,72,0.12);
+    }
+
+    h1 {
+      font-size: 52px;
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -1.6px;
+    }
+
+    .accent-text {
+      background: linear-gradient(135deg, #fb7185, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .mini-info {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+
+    .mini-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+      padding: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle at 30% 20%, rgba(225,29,72,0.22), transparent 55%),
+                  radial-gradient(circle at 80% 60%, rgba(249,115,22,0.18), transparent 60%);
+      filter: blur(10px);
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .hero-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .feature {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(15,15,16,0.55);
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.70);
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    section {
+      padding: 65px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.9px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 18px;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.055);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(225,29,72,0.14);
+      border: 1px solid rgba(225,29,72,0.25);
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .card h4 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .about-card {
+      padding: 24px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .about-card p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .about-list {
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.6;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .contact-box {
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .contact-item {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(15,15,16,0.50);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .contact-item span {
+      color: rgba(255,255,255,0.78);
+    }
+
+    .contact-item strong {
+      font-weight: 600;
+    }
+
+    .map {
+      border-radius: var(--radius2);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      height: 100%;
+      min-height: 340px;
+      background: rgba(255,255,255,0.04);
+      box-shadow: var(--shadow);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(15%) contrast(1.05) brightness(0.95);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding: 26px 0;
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-grid strong {
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      h1 { font-size: 42px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .map { min-height: 280px; }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 36px; }
+      .hero { padding-top: 60px; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile Drawer */
+    .drawer {
+      display: none;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding: 14px 0 18px;
+    }
+
+    .drawer a {
+      display: block;
+      padding: 12px 12px;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+    }
+
+    .drawer a:hover {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.95);
+    }
+
+    .drawer.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <div class="logo">RL</div>
+          <div>
+            <div style="font-size: 14px; line-height: 1.1;">Red Leaf</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500;">Exotic Snack Shop</div>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Vending</a>
+          <a href="#products">Products</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="tel:+16262687868">Call Now</a>
+          <button class="btn btn-primary menu-btn" id="menuBtn">Menu</button>
+        </div>
+      </div>
+
+      <div class="drawer" id="drawer">
+        <a href="#about">About</a>
+        <a href="#services">Vending</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+16262687868" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Call (626) 268-7868</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge"><span class="dot"></span> Exotic Snacks • Cold Drinks • Fast Vending</div>
+            <h1>
+              Your next favorite snack,
+              <span class="accent-text">one stop away</span>.
+            </h1>
+            <p>
+              Welcome to <strong>Red Leaf Exotic Snack Shop</strong> in Azusa, California.
+              Discover trending snacks, imported treats, and refreshing drinks — stocked for quick grab-and-go vending.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Find Us</a>
+              <a href="#products" class="btn">Browse Highlights</a>
+              <a href="tel:+16262687868" class="btn">Call Store</a>
+            </div>
+
+            <div class="mini-info">
+              <span>📍 Azusa, CA</span>
+              <span>🥤 Snacks & Drink Vending</span>
+              <span>⚡ Quick Grab & Go</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-content">
+              <h3>Popular Picks This Week</h3>
+              <p>
+                Always rotating inventory — from Asian and Middle Eastern snacks to trending American candy and chilled beverages.
+              </p>
+
+              <div class="feature-grid">
+                <div class="feature">
+                  <strong>🍜 Imported Snacks</strong>
+                  <span>Hard-to-find flavors and brands.</span>
+                </div>
+                <div class="feature">
+                  <strong>🍫 Trending Candy</strong>
+                  <span>Limited editions and viral treats.</span>
+                </div>
+                <div class="feature">
+                  <strong>🥤 Cold Drinks</strong>
+                  <span>Energy drinks, sodas, juices.</span>
+                </div>
+                <div class="feature">
+                  <strong>🧃 Vending Ready</strong>
+                  <span>Fast access for busy days.</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="#services" class="btn" style="flex: 1;">Vending Services</a>
+                <a href="#contact" class="btn btn-primary" style="flex: 1;">Get Directions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Snacks & Drink Vending</h2>
+            <p>
+              Reliable vending and quick snack availability for customers who want speed, convenience, and variety.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="icon">⚡</div>
+            <h4>Fast Grab & Go</h4>
+            <p>
+              Quick access snacks and chilled drinks designed for busy customers.
+              No waiting, no hassle.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🌍</div>
+            <h4>Exotic & Imported Variety</h4>
+            <p>
+              Unique snacks inspired by global flavors — including spicy, sweet, sour, and rare limited editions.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🥤</div>
+            <h4>Cold Drinks Selection</h4>
+            <p>
+              Refreshing beverages stocked regularly: soda, juices, energy drinks, and popular international brands.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>What You’ll Find</h2>
+            <p>
+              Our inventory changes often. Expect a rotating mix of crowd favorites and rare snack finds.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="icon">🍜</div>
+            <h4>Instant Noodles & Spicy Snacks</h4>
+            <p>
+              Top imported noodles, hot chips, and bold flavored snacks — for anyone who likes the heat.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🍭</div>
+            <h4>Candy & Gummies</h4>
+            <p>
+              Sour gummies, rare candy, chocolate bars, and limited releases that you won’t find everywhere.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🥜</div>
+            <h4>Chips, Nuts & Crunch</h4>
+            <p>
+              Crunchy favorites from multiple regions — perfect for school, work, and late-night cravings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>About Red Leaf</h2>
+            <p>
+              A local snack destination built for variety, speed, and quality.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Our Mission</h3>
+            <p>
+              Red Leaf Exotic Snack Shop exists to bring the best snack culture to Azusa.
+              Whether you want a quick drink or you’re hunting for a viral imported snack, we keep our selection fresh and exciting.
+            </p>
+
+            <ul class="about-list">
+              <li><div class="check">✓</div> Always rotating snack selection</li>
+              <li><div class="check">✓</div> Clean, convenient vending-focused access</li>
+              <li><div class="check">✓</div> Trending snacks + imported specialties</li>
+              <li><div class="check">✓</div> Customer-first service</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Owned & Operated</h3>
+            <p>
+              <strong>Owner:</strong> Ahmad Ibrahim
+              <br />
+              We are proud to serve the local community with a snack experience that feels modern, fast, and fun.
+            </p>
+
+            <div style="margin-top: 16px; padding: 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); background: rgba(15,15,16,0.55);">
+              <div style="font-weight: 700; margin-bottom: 8px;">Store Info</div>
+              <div style="color: rgba(255,255,255,0.75); line-height: 1.7; font-size: 13px;">
+                📍 742 N Azusa Ave, Azusa, CA 91702<br />
+                📞 (626) 268-7868<br />
+                🛒 Snacks & Drink Vending
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a class="btn" style="flex: 1;" href="tel:+16262687868">Call</a>
+              <a class="btn btn-primary" style="flex: 1;" target="_blank" href="https://www.google.com/maps?q=742+N+Azusa+Ave,+Azusa,+CA+91702">Open Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Visit or Contact Us</h2>
+            <p>
+              Stop by for the latest snack drops or call us for vending inquiries.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Contact Details</h3>
+
+            <div class="contact-item">
+              <span>📍 Address</span>
+              <strong>742 N Azusa Ave, Azusa, CA 91702</strong>
+            </div>
+
+            <div class="contact-item">
+              <span>📞 Phone</span>
+              <strong><a href="tel:+16262687868">(626) 268-7868</a></strong>
+            </div>
+
+            <div class="contact-item">
+              <span>🏷 Business</span>
+              <strong>Snacks & Drink Vending</strong>
+            </div>
+
+            <div class="contact-item">
+              <span>👤 Owner</span>
+              <strong>Ahmad Ibrahim</strong>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a class="btn btn-primary" href="tel:+16262687868" style="flex: 1;">Call Now</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps?q=742+N+Azusa+Ave,+Azusa,+CA+91702" style="flex: 1;">Get Directions</a>
+            </div>
+
+            <p style="margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.7;">
+              Looking for a specific imported snack? Our stock changes regularly.
+              Call ahead and we’ll let you know what’s available.
+            </p>
+          </div>
+
+          <div class="map">
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=742%20N%20Azusa%20Ave,%20Azusa,%20CA%2091702&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong>Red Leaf Exotic Snack Shop</strong> — Azusa, CA
+          </div>
+          <div>
+            © <span id="year"></span> Red Leaf Exotic Snack Shop. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("drawer");
+
+    if (menuBtn) {
+      menuBtn.addEventListener("click", () => {
+        drawer.classList.toggle("show");
+        menuBtn.textContent = drawer.classList.contains("show") ? "Close" : "Menu";
+      });
+    }
+
+    // Auto-close drawer on click
+    drawer.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        drawer.classList.remove("show");
+        menuBtn.textContent = "Menu";
+      });
+    });
+  </script>
+</body>
+</html>
